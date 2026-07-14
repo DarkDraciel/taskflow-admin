@@ -1,59 +1,60 @@
 # TaskflowAdmin
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.0.
+Panel de gestión de proyectos y tareas de usuarios implementando una arquitectura limpia basada en features.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
 ## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+# 🚀 TaskFlow Admin - Panel de Gestión de Proyectos con IA
+
+**TaskFlow Admin** es una aplicación web moderna de gestión de tareas y productividad. El sistema implementa una arquitectura limpia por características (*Feature-Oriented Architecture*), control de estado reactivo mediante Signals y una integración con Inteligencia Artificial para la automatización de flujos de trabajo.
+
+
+---
+
+## 🛠️ Arquitectura y Buenas Prácticas de Ingeniería
+
+La aplicación fue estructurada siguiendo los patrones arquitectónicos recomendados por el equipo de Angular para proyectos empresariales escalables:
+
+*   **Feature-Oriented Architecture:** División del código por módulos de negocio independientes (`auth`, `dashboard`) para garantizar un desacoplamiento real.
+*   **Core & Shared Layers:** Aislamiento estricto de la infraestructura global (`core/` para guards, interceptores y servicios globales) y componentes reutilizables (`shared/`).
+*   **Lazy Loading:** Todas las rutas de las características principales se cargan de forma perezosa mediante `loadComponent`, reduciendo el peso del paquete inicial (`main.js`) y logrando una velocidad de carga instantánea.
+
+---
+
+## 🧠 Características Técnicas Implementadas
+
+*   **Angular Signals & Effects:** Control de estado reactivo y eficiente de la lista de tareas, evitando re-renderizados innecesarios en el DOM y monitoreando cambios mediante efectos secundarios controlados.
+*   **Filtros de Red con Interceptors:** Implementación de un interceptor HTTP que clona las peticiones salientes de forma segura para inyectar cabeceras globales de auditoría (`X-Audit-Key`).
+*   **Protección de Vistas con Guards:** Control de acceso funcional (`canActivate`) que valida sesiones activas en el almacenamiento local antes de permitir la descarga del código de la aplicación.
+*   **AI Task Breaker (Integración de IA):** Conexión directa con el SDK de Google Gemini para desglosar tareas complejas en 3 subtareas accionables de forma automática a través de ingeniería de prompts asíncrona.
+*   **Manipulación Avanzada del DOM:** Uso de `viewChild` para interactuar con elementos nativos del navegador, controlando dinámicamente enfoques de teclado y estados visuales.
+
+---
+
+## 💻 Tecnologías Utilizadas
+
+*   **Framework:** Angular (Componentes Standalone)
+*   **Estilos:** CSS3 Avanzado / Flexbox & Grid
+*   **Control de Estado:** Angular Signals
+*   **IA:** Google Generative AI SDK (Gemini AI)
+*   **Consumo API:** HttpClient (JSONPlaceholder para datos simulados)
+
+---
+
+## 🚀 Instalación y Despliegue Local
+
+Sigue estos pasos para ejecutar el proyecto en tu entorno de desarrollo:
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone [https://github.com/DarkDraciel/taskflow-admin.git](https://github.com/DarkDraciel/taskflow-admin.git)
+   cd taskflow-admin
+
+
+# Autores
+
+José Luis Tovar - Frontend Developer
+
+
+
